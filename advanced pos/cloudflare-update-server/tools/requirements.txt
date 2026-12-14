@@ -1,0 +1,2 @@
+# The signing utility only needs the Ed25519 cryptography package.
+cryptography==51.0.1

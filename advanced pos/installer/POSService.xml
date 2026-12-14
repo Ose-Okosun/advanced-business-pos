@@ -1,0 +1,18 @@
+<service>
+  <id>AdvancedBusinessPOS</id>
+  <name>Advanced Business POS</name>
+  <description>Local POS web server for the Advanced Business POS shop.</description>
+  <executable>%BASE%\server\POS.exe</executable>
+  <arguments>service</arguments>
+  <workingdirectory>%BASE%\server</workingdirectory>
+  <startmode>Automatic</startmode>
+  <delayedAutoStart>true</delayedAutoStart>
+  <depend>AdvancedBusinessPOSMariaDB</depend>
+  <stoptimeout>15 sec</stoptimeout>
+  <onfailure action="restart" delay="5 sec" />
+  <logpath>C:\ProgramData\AdvancedBusinessPOS\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>5</keepFiles>
+  </log>
+</service>

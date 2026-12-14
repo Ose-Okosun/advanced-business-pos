@@ -1,0 +1,65 @@
+# Secrets, signing material, and customer-specific credentials
+.env
+.env.*
+!.env.example
+keys/
+*.pem
+*.p12
+*.pfx
+*.key
+*registration*code*
+*registration*token*
+*installation*id*
+*installation*secret*
+*update-credentials*
+*.sig.json
+*.credentials
+config.json
+secrets.*
+
+# Customer databases, backups, and logs
+backups/
+customer-data/
+customer_data/
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+data/
+database/
+mysql-data/
+mariadb-data/
+logs/
+*.log
+
+# Python environments and generated files
+venv/
+.venv/
+build/.venv/
+__pycache__/
+*.py[cod]
+*.spec.bak
+/POS.spec
+
+# Build output and downloaded third-party binaries
+dist/
+build/.generated/
+build/.cache/
+build/artifacts/
+installer/stage/
+installer/build-version.iss
+*.exe
+!**/*.exe.manifest
+*.msi
+
+# Tool and editor output
+.wrangler/
+node_modules/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini

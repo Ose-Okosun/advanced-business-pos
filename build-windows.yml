@@ -1,0 +1,104 @@
+name: Build Windows installer
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to build, for example v1.0.8
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+
+    steps:
+      - name: Check out the tagged source
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Check tag matches VERSION
+        shell: pwsh
+        run: |
+          $tag = $env:RELEASE_TAG
+          if ($tag -notmatch '^v\d+\.\d+\.\d+$') {
+            throw "Expected a tag like v1.0.8; received '$tag'."
+          }
+          $tagVersion = $tag.Substring(1)
+          $fileVersion = (Get-Content -LiteralPath 'application/VERSION' -Raw -Encoding ASCII).Trim()
+          if ($tagVersion -cne $fileVersion) {
+            throw "Tag $tag does not match VERSION ($fileVersion). Update VERSION and create a matching tag."
+          }
+
+      - name: Set up Python 3.12.10
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+          cache: pip
+          cache-dependency-path: |
+            application/requirements.txt
+            build/requirements.txt
+
+      - name: Cache verified Windows runtime downloads
+        uses: actions/cache@v4
+        with:
+          path: build/.cache/vendor
+          key: windows-runtime-${{ hashFiles('build/third-party-checksums.json') }}
+
+      - name: Install Inno Setup 6.7.1
+        shell: pwsh
+        run: choco install innosetup --version=6.7.1 --yes --no-progress
+
+      - name: Create build environment and install pinned packages
+        shell: pwsh
+        run: |
+          python -m venv build/.venv
+          build/.venv/Scripts/python.exe -m pip install --disable-pip-version-check -r application/requirements.txt -r build/requirements.txt
+
+      - name: Build Setup.exe
+        shell: pwsh
+        run: |
+          $env:POS_OUTPUT_DIR = Join-Path $env:GITHUB_WORKSPACE 'build/artifacts'
+          ./windows/Build-WindowsInstaller.ps1
+
+      - name: Calculate SHA-256 and prepare draft release notes
+        id: checksum
+        shell: pwsh
+        run: |
+          $setup = Join-Path $env:GITHUB_WORKSPACE 'build/artifacts/AdvancedBusinessPOS-Setup.exe'
+          $hash = (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant()
+          "sha256=$hash" >> $env:GITHUB_OUTPUT
+          @"
+          Automated Windows build for tag $env:RELEASE_TAG.
+
+          SHA-256: $hash
+
+          This is a draft release. Download, test, sign, and publish the installer to the update server from your own laptop.
+          "@ | Set-Content -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'build/artifacts/release-notes.md') -Encoding utf8
+
+      - name: Upload Setup.exe build artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: AdvancedBusinessPOS-Setup-${{ env.RELEASE_TAG }}
+          path: build/artifacts/AdvancedBusinessPOS-Setup.exe
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Create draft GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: Advanced Business POS ${{ env.RELEASE_TAG }}
+          draft: true
+          files: build/artifacts/AdvancedBusinessPOS-Setup.exe
+          body_path: build/artifacts/release-notes.md
+          fail_on_unmatched_files: true

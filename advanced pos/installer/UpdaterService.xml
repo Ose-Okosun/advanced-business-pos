@@ -1,0 +1,18 @@
+<service>
+  <id>AdvancedBusinessPOSUpdater</id>
+  <name>Advanced Business POS Update Service</name>
+  <description>Checks for verified Advanced Business POS updates and runs rollback-safe installations.</description>
+  <executable>%BASE%\server\POS.exe</executable>
+  <arguments>updater</arguments>
+  <workingdirectory>%BASE%\server</workingdirectory>
+  <startmode>Automatic</startmode>
+  <delayedAutoStart>true</delayedAutoStart>
+  <depend>AdvancedBusinessPOSMariaDB</depend>
+  <stoptimeout>15 sec</stoptimeout>
+  <onfailure action="restart" delay="10 sec" />
+  <logpath>C:\ProgramData\AdvancedBusinessPOS\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>5</keepFiles>
+  </log>
+</service>

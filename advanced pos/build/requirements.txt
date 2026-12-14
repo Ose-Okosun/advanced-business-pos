@@ -1,0 +1,8 @@
+# Pinned Windows packaging tools. POS runtime dependencies are in application/requirements.txt.
+altgraph==0.17.5
+packaging==26.4
+pefile==2024.8.26
+pyinstaller==6.20.0
+pyinstaller-hooks-contrib==2026.11
+pywin32-ctypes==0.2.3
+setuptools==84.2.1

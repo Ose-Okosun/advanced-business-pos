@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "advanced-business-pos-update-server",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "YOUR_D1_DATABASE_NAME",
+      "database_id": "YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "PACKAGES",
+      "id": "YOUR_KV_NAMESPACE_ID"
+    }
+  ]
+}

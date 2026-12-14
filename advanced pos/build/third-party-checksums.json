@@ -1,0 +1,20 @@
+{
+  "mariadb": {
+    "version": "11.4.14",
+    "file": "mariadb-11.4.14-winx64.zip",
+    "url": "https://archive.mariadb.org/mariadb-11.4.14/winx64-packages/mariadb-11.4.14-winx64.zip",
+    "sha256": "9D9B410EB7B65F6616F29D933D76EE90CF7AF4BA179A2D437E0F09F5BF6650DF"
+  },
+  "winsw": {
+    "version": "2.14.2",
+    "file": "WinSW-x64.exe",
+    "url": "https://github.com/winsw/winsw/releases/download/v2.14.2/WinSW-x64.exe",
+    "sha256": "77BC980A0AD882ADA588D7682AD4281FCDF4A540E6DD599E35D3A28D1F622448"
+  },
+  "vc_redist_x64": {
+    "version": "14.50.35719",
+    "file": "VC_redist.x64.exe",
+    "url": "https://download.visualstudio.microsoft.com/download/pr/6f02464a-5e9b-486d-a506-c99a17db9a83/8995548DFFFCDE7C49987029C764355612BA6850EE09A7B6F0FDDC85BDC5C280/VC_redist.x64.exe",
+    "sha256": "8995548DFFFCDE7C49987029C764355612BA6850EE09A7B6F0FDDC85BDC5C280"
+  }
+}
